@@ -1,0 +1,177 @@
+
+:root {
+    /* Palette extraite de votre logo */
+    --p-pink: #e91e63; /* Rose vibrant */
+    --p-pink-soft: #fce4ec;
+    --p-green: #8bc34a; /* Vert croissance */
+    --p-green-soft: #f1f8e9;
+    --gradient-pink: linear-gradient(135deg, #f06292, #e91e63);
+    --gradient-green: linear-gradient(135deg, #aed581, #8bc34a);
+    --text-dark: #2d3436;
+    --text-light: #636e72;
+    --white: #ffffff;
+    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* RESET & BASE */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { 
+    font-family: 'Plus Jakarta Sans', sans-serif; 
+    color: var(--text-dark); 
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+h1, h2, h3, .logo-text { font-family: 'Playfair Display', serif; font-weight: 700; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 25px; }
+section { padding: 100px 0; }
+
+/* BOUTONS */
+.btn {
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-block;
+    transition: var(--transition);
+    border: none;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.btn-pink { background: var(--gradient-pink); color: white; box-shadow: 0 10px 20px rgba(233, 30, 99, 0.2); }
+.btn-pink:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(233, 30, 99, 0.3); }
+
+.btn-outline { border: 2px solid var(--p-green); color: var(--p-green); background: transparent; }
+.btn-outline:hover { background: var(--p-green); color: white; }
+.btn-green { background: var(--gradient-green); color: white; box-shadow: 0 10px 20px rgba(139, 195, 74, 0.2); }
+
+
+/* HEADER */
+header {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+nav { display: flex; justify-content: space-between; align-items: center; }
+.logo-box { display: flex; align-items: center; gap: 12px; }
+.logo-box img { height: 80px; width: auto; }
+.logo-text { font-size: 30px; color: var(--p-pink); letter-spacing: 1px; }
+
+.nav-links { display: flex; gap: 30px; align-items: center; }
+.nav-links a { font-weight: 600; font-size: 14px; color: var(--text-dark); transition: 0.3s; }
+.nav-links a:hover { color: var(--p-pink); }
+
+/* HERO SECTION */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(120deg, var(--p-green-soft) 0%, var(--p-pink-soft) 100%);
+    position: relative;
+    text-align: center;
+}
+.hero-content { max-width: 900px; margin: 0 auto; padding-top: 60px; }
+.hero h1 { font-size: 3.8rem; line-height: 1.1; color: var(--p-pink); margin-bottom: 25px; }
+.hero p { font-size: 1.3rem; color: var(--text-light); margin-bottom: 40px; }
+
+/* ABOUT */
+.about-flex { display: flex; align-items: center; gap: 60px; flex-wrap: wrap; }
+.about-image { flex: 1; min-width: 300px; position: relative; }
+.about-image img { width: 100%; border-radius: 30px; box-shadow: 30px 30px 0 var(--p-green-soft); }
+.about-text { flex: 1.2; min-width: 300px; }
+.section-tag1 { color: var(--p-green); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 14px; margin-bottom: 10px; display: block; }
+.section-title1 { font-size: 2.8rem; margin-bottom: 25px; color: var(--text-dark); }
+
+/* GRID PROBLEMES */
+.bg-light { background-color: #fafafa; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 50px; }
+.card { 
+    background: white; padding: 45px; border-radius: 30px; 
+    transition: var(--transition); border: 1px solid #f0f0f0; 
+}
+.card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); border-color: var(--p-pink-soft); }
+.card i { 
+    font-size: 30px; margin-bottom: 25px; display: inline-block;
+    background: var(--gradient-green); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+/* NOTRE APPROCHE */
+.approach-container { display: flex; gap: 30px; flex-wrap: wrap; margin-top: 40px; }
+.approach-box { flex: 1; min-width: 300px; padding: 50px; border-radius: 30px; color: white; position: relative; overflow: hidden; }
+.approach-box.not { background: var(--gradient-pink); }
+.approach-box.is { background: var(--gradient-green); }
+.approach-box h3 { font-size: 1.8rem; margin-bottom: 25px; }
+.approach-box ul li { margin-bottom: 15px; display: flex; align-items: center; gap: 12px; font-weight: 500; }
+.approach-box i { font-size: 20px; }
+
+/* INVESTISSEURS */
+.investors { background: var(--text-dark); color: white; border-radius: 50px; margin: 0 20px; text-align: center; }
+.investors h2 { color: white; }
+.stats { display: flex; justify-content: space-around; flex-wrap: wrap; margin-top: 50px; gap: 30px; }
+.stat-item h4 { font-size: 3.5rem; color: var(--p-green); font-family: 'Playfair Display'; }
+
+/* CIBLE */
+.target-grid { display: flex; justify-content: center; gap: 50px; flex-wrap: wrap; text-align: center; }
+.target-item i { font-size: 50px; color: var(--p-pink); margin-bottom: 15px; display: block; }
+
+/* EMOTIONAL QUOTE */
+.quote-bg { background: var(--p-pink-soft); text-align: center; padding: 120px 20px; }
+.quote-bg h2 { font-size: 2.5rem; font-style: italic; color: var(--p-pink); max-width: 900px; margin: 0 auto; }
+
+/* CONTACT */
+.contact-flex { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; }
+.form-group { margin-bottom: 20px; }
+input, textarea { 
+    width: 100%; padding: 18px; border-radius: 15px; border: 1px solid #ddd; 
+    background: #f9f9f9; font-family: inherit; font-size: 16px; 
+}
+input:focus { outline: none; border-color: var(--p-pink); }
+
+/* FOOTER */
+footer { background: #1a1a1a; color: white; padding: 80px 0 40px; text-align: center; }
+.social-links { display: flex; justify-content: center; gap: 25px; margin: 30px 0; }
+.social-links a { font-size: 22px; transition: 0.3s; color: var(--p-green-soft); }
+.social-links a:hover { color: var(--p-pink); transform: scale(1.2); }
+
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.5rem; }
+    .nav-links { display: none; }
+    .section-title { font-size: 2.2rem; }
+    .contact-flex { grid-template-columns: 1fr; }
+}
+
+ /* --- VALEUR AJOUTÉE (33/33/33) --- */
+        .balance-section { background: var(--p-green-soft); border-radius: 60px; margin: 0 20px; }
+        .balance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; text-align: center; }
+        .balance-card { padding: 40px; background: white; border-radius: 40px; border: 1px solid var(--p-green); }
+        .balance-card h3 { font-size: 2.5rem; color: var(--p-green); margin-bottom: 10px; }
+        .balance-card span { font-weight: 700; text-transform: uppercase; color: var(--text-dark); }
+   
+        
+        /* --- UI COMPONENTS --- */
+        .section-tag { color: var(--p-pink); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 13px; margin-bottom: 10px; display: block; text-align: center; }
+        .section-title { font-size: 3rem; margin-bottom: 50px; text-align: center; color: var(--text-dark); }
+        
+        /* --- FORMATS --- */
+        .format-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .format-card { background: white; border-radius: 30px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.05); transition: 0.4s; border: 1px solid #eee; }
+        .format-card:hover { transform: scale(1.02); }
+        .format-img { height: 250px; background-size: cover; background-position: center; }
+        .format-content { padding: 30px; }
+        .format-content h3 { margin-bottom: 15px; color: var(--p-pink); font-size: 1.8rem; }
+ /* --- NOUS RECHERCHONS (INVESTISSEURS) --- */
+        .recruitment { background: var(--text-dark); color: white; border-radius: 60px; margin: 40px 20px; }
+        .recruitment h2 { color: white; }
+        .recruit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .recruit-card { padding: 40px; border-radius: 30px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); text-align: center; transition: 0.3s; }
+        .recruit-card:hover { background: rgba(255,255,255,0.1); border-color: var(--p-pink); }
+        .recruit-card i { font-size: 40px; color: var(--p-pink); margin-bottom: 20px; }
+        .recruit-card h3 { color: var(--p-green); margin-bottom: 15px; }
